@@ -119,4 +119,33 @@ come from ADapt and ADCP_docking.</p>
 <footer class="page">WEWoS documentation. Author: Michel Sanner, PhD. Copyright &copy; 2026.
 Every screenshot is of WEWoS itself, made by <code>docs/make_screenshots.py</code>. The tutorials
 follow the Vision tutorial of MGLTools 1.5.3 (Michel Sanner and Guillaume Vareille, 2008).</footer>
-</main></div></body></html>
+</main></div><!-- GoatCounter page-view counting (no cookies). Dashboard: https://sannerlab.goatcounter.com
+     To stop counting your own browser, open https://sannerlab.github.io/#toggle-goatcounter once.
+     Quarto adds this to every page (include-after-body in _quarto.yml); _scripts/inject-analytics.py
+     adds it to the pre-built docs in adapt/ and wewos/. -->
+<script data-goatcounter="https://sannerlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+// Count clicks on download links as GoatCounter events named download/<tag>/<file>.
+(function () {
+  var patterns = [
+    /^https:\/\/github\.com\/sannerlab\/downloads\/releases\/download\/([^?#]+)/,   // release assets
+    /^https:\/\/github\.com\/sannerlab\/([^\/]+)\/archive\/refs\/tags\/([^?#]+)/,     // source archives
+    /^https:\/\/sourceforge\.net\/projects\/([^\/]+)\/files\/([^?#]+)/               // SourceForge
+  ];
+  function onClick(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    for (var i = 0; i < patterns.length; i++) {
+      var m = a.href.match(patterns[i]);
+      if (m) {
+        var path = 'download/' + m.slice(1).join('/');
+        window.goatcounter.count({path: path, title: a.textContent.trim() || path, event: true});
+        return;
+      }
+    }
+  }
+  document.addEventListener('click', onClick);      // left click
+  document.addEventListener('auxclick', onClick);   // middle click (open in new tab)
+})();
+</script>
+</body></html>
