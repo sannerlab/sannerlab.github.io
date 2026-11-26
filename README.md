@@ -39,6 +39,26 @@ Push to `main`. The `on-push` workflow:
 5. Once the site is deployed, paste the post's URL into a Bluesky post and a LinkedIn post. Both
    build the preview card from the post's title, description and image.
 
+## Traffic and download statistics
+
+- **Page views:** [GoatCounter](https://sannerlab.goatcounter.com), with no cookies and so no
+  consent banner. `_includes/analytics.html` holds the snippet; Quarto adds it to every page, and
+  `_scripts/inject-analytics.py` (post-render) adds it to the pre-built docs in `adapt/` and
+  `wewos/`.
+- **Download clicks:** the same snippet records each click on a download link (release assets in
+  `sannerlab/downloads`, source archives, SourceForge) as an event named
+  `download/<tag>/<file>`. These events are listed below the pages on the dashboard.
+- **Leaving out your own visits:** open `https://sannerlab.github.io/#toggle-goatcounter` once in
+  each browser you use. Avoid GoatCounter's "Ignore IPs" setting for Scripps addresses: it would
+  also drop other Scripps visitors.
+- **Download and clone history:** GitHub keeps only a running total for each release file, and
+  only 14 days of clone counts. Every Monday a workflow in the private repo
+  [sannerlab/stats](https://github.com/sannerlab/stats) saves both to CSV files. Its
+  `report.py` prints downloads per tool per month.
+- **What gets counted:** GitHub counts every download of a release file, from anywhere, including
+  the lab's own test installs. A release file is counted; a source archive
+  (`archive/refs/tags/...`) is not, so put downloads in a release.
+
 ## Layout
 
 | Path | What |
@@ -47,7 +67,7 @@ Push to `main`. The `on-push` workflow:
 | `software/adcp/` | ADCP: `index.qmd` overview, `1.1/` and `1.0/` version pages |
 | `software/*.qmd` | other tools; their installers and data are in the releases of `sannerlab/downloads` |
 | `news/` | News page (`index.qmd`, with RSS feed) and one file per post in `posts/` |
-| `_includes/` | shared snippets (version banner, home-page news template `news-latest.ejs`) |
+| `_includes/` | shared snippets (version banner, home-page news template `news-latest.ejs`, GoatCounter `analytics.html`) |
 | `_data/sources.yaml` | **add publications here** (`- id: doi:...`) |
 | `adapt/` | ADapt docs, synced automatically from `sannerlab/adapt-test` (do not edit here) |
 | `wewos/` | WEWoS docs, synced automatically from `sannerlab/WEWoS` (do not edit here) |

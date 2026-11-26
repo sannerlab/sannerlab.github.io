@@ -21,7 +21,8 @@ wewos check                                       # lists what is missing
 ```
 
 The source is also available as an archive:
-[WEWoS-0.1.0.tar.gz](https://github.com/sannerlab/WEWoS/archive/refs/tags/v0.1.0.tar.gz).
+[WEWoS-0.1.0.tar.gz](https://github.com/sannerlab/downloads/releases/download/wewos-0.1.0/WEWoS-0.1.0.tar.gz)
+([SHA256SUMS](https://github.com/sannerlab/downloads/releases/download/wewos-0.1.0/SHA256SUMS)).
 
 ## 2. Add the molecular libraries (Linux)
 

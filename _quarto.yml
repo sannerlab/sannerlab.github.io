@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: _site
   pre-render: _scripts/publications.py
+  # adds the GoatCounter snippet to the pre-built docs in adapt/ and wewos/
+  post-render: _scripts/inject-analytics.py
   resources:
   - /adapt/**
   - /wewos/**
@@ -295,3 +297,5 @@ format:
     code-overflow: wrap
     anchor-sections: true
     link-external-newwindow: true
+    # GoatCounter page views and download clicks (no cookies); see README
+    include-after-body: _includes/analytics.html
