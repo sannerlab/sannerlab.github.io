@@ -50,13 +50,18 @@ python -m venv .venv &amp;&amp; . .venv/bin/activate     # or a conda environmen
 pip install -e ".[all]"                           # numpy, Pillow, matplotlib
 wewos check                                       # what is missing</pre>
 <p>The Molecules library also needs MolKit2, ProDy, Open Babel and mslib, and isocontouring and
-meshing in the Volume library need UTpackages. On Linux (x86_64) with Python 3.10 to 3.13, they
-install with pip: what they need from PyPI with the <code>molecules</code> extra, and the packages
-themselves from the Sanner lab's package index only (some of their names belong to other projects
-on PyPI):</p>
-<pre>pip install -e ".[all,molecules]"
-pip install --no-deps --index-url https://sannerlab.github.io/pip/py3/ \
-    molkit2==0.0.7 prody==0.0.5 bhtree==0.0.2 mglutil==0.0.5 mslib==0.0.2 utpackages==0.0.2</pre>
+meshing in the Volume library need UTpackages. On Linux (x86_64) with Python 3.10 to 3.13 they
+install with pip, from the Sanner lab's package index <em>added to</em> PyPI, which resolves
+everything else by itself:</p>
+<pre>pip install -e ".[all]"
+pip install --extra-index-url https://sannerlab.github.io/pip/py3/ \
+    "sanlab_molkit2[openbabel]" sanlab_mslib sanlab_utpackages</pre>
+<p>The lab's distributions are named <code>sanlab_*</code>; the import names are unchanged, so
+<code>sanlab_molkit2</code> still gives you <code>import MolKit2</code>. Use
+<code>--extra-index-url</code> and not <code>--index-url</code>: the latter <em>replaces</em> PyPI,
+and the lab index holds the lab's packages and nothing else, so numpy and biopython would not be
+found. The older unprefixed names are still on the index at the same versions, with the recipe they
+always needed (<code>--no-deps</code> and exact pins); they receive no further updates.</p>
 <p>They also come, built for Python 3.7, with the <code>adcpsuite</code> environment of the
 <a href="https://sannerlab.github.io/software/adcp/1.1/download.html">ADCP 1.1 installer</a>
 (Linux). <code>bin/wewos</code> finds that environment by itself (<code>$WEWOS_PYTHON_ENV</code>

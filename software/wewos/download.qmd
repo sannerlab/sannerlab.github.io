@@ -28,16 +28,23 @@ The source is also available as an archive:
 
 The Molecules library needs MolKit2, ProDy (our fork), Open Babel and mslib (MSMS); isocontouring,
 blurring and meshing in the Volume library need UTpackages. On Linux (x86_64) with Python 3.10 to
-3.13, install what they need from PyPI, then the packages themselves from our package index:
+3.13, install them from our package index added to PyPI, which resolves the rest by itself:
 
 ```bash
-pip install -e ".[all,molecules]"
-pip install --no-deps --index-url https://sannerlab.github.io/pip/py3/ \
-    molkit2==0.0.7 prody==0.0.5 bhtree==0.0.2 mglutil==0.0.5 mslib==0.0.2 utpackages==0.0.2
+pip install -e ".[all]"
+pip install --extra-index-url https://sannerlab.github.io/pip/py3/ \
+    "sanlab_molkit2[openbabel]" sanlab_mslib sanlab_utpackages
 ```
 
-Use `--index-url` with these exact versions: `prody` and `mslib` are also the names of other
-projects on PyPI.
+Our distributions are named `sanlab_*`; the import names are unchanged, so `sanlab_molkit2` still
+gives you `import MolKit2`. Use `--extra-index-url` and not `--index-url`: the latter *replaces*
+PyPI, and our index holds our own packages and nothing else, so numpy and biopython would not be
+found. Open Babel is an extra because it is `openbabel` on conda-forge and `openbabel-wheel` on
+PyPI; in a conda environment install plain `sanlab_molkit2` and take Open Babel from conda-forge.
+
+The older unprefixed names (`molkit2`, `prody`, ...) are still on the index at the same versions,
+with the recipe they always needed -- `--index-url`, `--no-deps` and exact pins. They receive no
+further updates.
 
 With Python 3.7, they come with the `adcpsuite` environment that the
 [ADCP 1.1 installer](../adcp/1.1/download.qmd) creates; `bin/wewos` finds that environment by
